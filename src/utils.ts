@@ -60,7 +60,24 @@ export async function processToolCalls<Tools extends ToolSet>({
 
           let result: unknown;
 
-          if (part.input === APPROVAL.YES) {
+
+          // CURSOR CODE from lines 65-88. helped debug detection of desired action
+          // 
+          // In our UI, human approval is sent via the part.output field.
+          // For robustness, support either output or input carrying the approval signal.
+          // Use loose typing here because ToolUIPart shapes can vary by provider/version
+          const partWithIo = part as { input?: unknown; output?: unknown };
+          const approvalSignal =
+            // prefer output (set by the UI Button in ToolInvocationCard)
+            (typeof partWithIo.output === "string"
+              ? (partWithIo.output as string)
+              : undefined) ??
+            // fallback to input (older flows)
+            (typeof partWithIo.input === "string"
+              ? (partWithIo.input as string)
+              : undefined);
+
+          if (approvalSignal === APPROVAL.YES) {
             // User approved the tool execution
             if (!isValidToolName(toolName, executions)) {
               return part;
@@ -68,17 +85,19 @@ export async function processToolCalls<Tools extends ToolSet>({
 
             const toolInstance = executions[toolName];
             if (toolInstance) {
-              result = await toolInstance(part.input, {
+              // Execute with the original tool arguments stored in part.input
+              result = await toolInstance(partWithIo.input, {
                 messages: convertToModelMessages(messages),
                 toolCallId: part.toolCallId
               });
             } else {
               result = "Error: No execute function found on tool";
             }
-          } else if (part.input === APPROVAL.NO) {
+          } else if (approvalSignal === APPROVAL.NO) {
             result = "Error: User denied access to tool execution";
           } else {
             // If no approval input yet, leave the part as-is for user interaction
+            console.log("No approval input yet, leaving part as-is for user interaction (gpt responseds)");
             return part;
           }
 

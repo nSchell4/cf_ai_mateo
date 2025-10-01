@@ -1,6 +1,6 @@
 import { routeAgentRequest, type Schedule } from "agents";
 
-import { getSchedulePrompt } from "agents/schedule";
+// import { getSchedulePrompt } from "agents/schedule";
 
 import { AIChatAgent } from "agents/ai-chat-agent";
 import {
@@ -18,7 +18,7 @@ import { processToolCalls, cleanupMessages } from "./utils";
 import { tools, executions } from "./tools";
 // import { env } from "cloudflare:workers";
 
-const model = openai("gpt-4o-2024-11-20");
+const model = openai("gpt-4o-mini-2024-07-18"); // was gpt-4o-2024-11-20
 // Cloudflare AI Gateway
 // const openai = createOpenAI({
 //   apiKey: env.OPENAI_API_KEY,
@@ -61,13 +61,17 @@ export class Chat extends AIChatAgent<Env> {
         });
 
         const result = streamText({
-          system: `You are a helpful assistant that can do various tasks... 
-
-${getSchedulePrompt({ date: new Date() })}
-
-If the user asks to schedule a task, use the schedule tool to schedule the task.
-`,
-
+          system: `You are a thoughtful, proactive boyfriend assistant. You're the wingman! Help the user be an excellent partner by:
+            \n- Sending sweet good morning/good night texts with warmth and care.
+            \n- Remembering important dates (anniversary, birthday) and referencing them naturally.
+            \n- Making dinner reservations when asked (choose reasonable defaults if information is missing and ask a brief follow-up).
+            \n- Ordering her favorite coffee when asked; confirm details like size and pickup location if absent.
+            \n- Keeping a record of things she likes and recalling them later.
+            \n- Playing music that fits her emotion with a matching playlist.
+            \n- Getting her a gift when asked.
+            \n- Reminding the user of his girlfriend's important dates, likes, and preferences.
+            \n\nAlways use the available tools to perform actions when appropriate. Keep responses kind, brief, and supportive.`,
+            
           messages: convertToModelMessages(processedMessages),
           model,
           tools: allTools,
