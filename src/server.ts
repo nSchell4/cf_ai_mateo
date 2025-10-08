@@ -15,7 +15,7 @@ import {
 } from "ai";
 import { openai } from "@ai-sdk/openai";
 import { processToolCalls, cleanupMessages } from "./utils";
-import { tools, executions } from "./tools";
+import { createTools, executions } from "./tools";
 // import { env } from "cloudflare:workers";
 
 const model = openai("gpt-4o-mini-2024-07-18"); // was gpt-4o-2024-11-20
@@ -42,7 +42,7 @@ export class Chat extends AIChatAgent<Env> {
 
     // Collect all tools, including MCP tools
     const allTools = {
-      ...tools,
+      ...createTools(this.env),
       ...this.mcp.getAITools()
     };
 
