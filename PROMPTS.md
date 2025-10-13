@@ -15,4 +15,4 @@ Here's a few prompts I used to help understand and navigate around the starter c
 And after writing my code, to help me analyze:
 -- Will rememberFacts actually store this information in a way it can be remembered later by remindFacts?
 
-I asked AI a series of questions to better understand Cloudflare KV and the interface for KV. 
+I asked AI a series of questions to better understand Cloudflare KV and the interface for KV.
