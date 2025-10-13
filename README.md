@@ -8,7 +8,8 @@ Mateo is still being developed. Future commits will build out the agent's abilit
 
 # Run Via Deployed Link
 
-Coming soon.
+[https://mateo.noahschell.workers.dev/
+]([url](https://mateo.noahschell.workers.dev/))
 
 # Run Locally
 
@@ -20,7 +21,7 @@ With a cloudflare account and an OpenAI Key, follow these steps
 2. Install dependencies
 
 ```bash
-npm install
+> npm install
 ```
 
 3. Set up your environment:
@@ -28,13 +29,18 @@ npm install
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
-KV_NAMESPACE_ID=your_kv_namespace_id
+MATEO_FACTS_VAR=your_kv_namespace_id
 ```
 
-4. Run locally:
+4. Setup environment secrets
+```bash
+> npx wrangler secret bulk .dev.vars
+```
+
+5. Run locally:
 
 ```bash
-npm start
+> npm run start
 ```
 
 ## Project Structure
