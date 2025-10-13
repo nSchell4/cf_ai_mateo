@@ -11,7 +11,7 @@
   "kv_namespaces": [
     {
       "binding": "MATEO_FACTS",
-      "id": "${KV_NAMESPACE_ID}"
+      "id": "604c7c9b9ce34f84ad7bce6f703fb420"
     }
   ],
   "ai": {
