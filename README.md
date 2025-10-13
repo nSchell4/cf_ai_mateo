@@ -4,10 +4,7 @@ Mateo is an AI-powered chat agent built using Cloudflare's Agent platform. It's 
 an assistant to boyfriends, able to make dinner reservations for dates, order their girlfriends
 favorite coffees, jot down important dates like anniversaries, and more.
 
-Mateo is only one day old! So this commit is an early version with the bare-bones logic 
-implemented. For now, Mateo logs desired actions and responds accordingly, but no action 
-is taken. Future commits will build out the agent's abilities by integrating with API's 
-from StarBucks, Spotify, etc.
+Mateo is still being developed. Future commits will build out the agent's abilities by integrating with API's from StarBucks, Spotify, etc.
 
 # Run Via Deployed Link
 
