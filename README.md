@@ -28,16 +28,9 @@ npm install
 
 ```env
 OPENAI_API_KEY=your_openai_api_key
+KV_NAMESPACE_ID=your_kv_namespace_id
 ```
-Note: you must also, in wrangler.jsonc, add the following for persistent storage
-```
-	"kv_namespaces": [
-		{
-			"binding": "MATEO_FACTS",
-			"id": <insert your kv id here>
-		}
-	],
-```
+
 4. Run locally:
 
 ```bash
