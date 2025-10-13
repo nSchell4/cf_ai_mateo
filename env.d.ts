@@ -4,7 +4,7 @@ declare namespace Cloudflare {
 	interface Env {
 		Chat: DurableObjectNamespace<import("./src/server").Chat>;
 		AI: Ai;
-		MATEO_FACTS: KVNamespace;
+		MATEO_FACTS_VAR: KVNamespace;
 	}
 }
 interface Env extends Cloudflare.Env {}

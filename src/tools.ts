@@ -7,7 +7,7 @@ import { z } from "zod/v3";
 type Env = {
   Chat: DurableObjectNamespace<import("./server").Chat>;
   AI: Ai;
-  MATEO_FACTS: KVNamespace;
+  MATEO_FACTS_VAR: KVNamespace;
 };
 
 // MATEO_FACTS STORAGE HELPER
@@ -23,7 +23,7 @@ type FactRecord = {
 const FACTS_KEY = "facts:v1";
 
 const readAllFacts = async (env: Env) => {
-  const raw = await env.MATEO_FACTS.get(FACTS_KEY);
+  const raw = await env.MATEO_FACTS_VAR.get(FACTS_KEY);
   if (!raw) return [];
   try {
     return JSON.parse(raw) as FactRecord[];
@@ -36,7 +36,7 @@ const readAllFacts = async (env: Env) => {
 const appendFact = async (env: Env, record: FactRecord) => {
   const existing = await readAllFacts(env);
   existing.push(record);
-  await env.MATEO_FACTS.put(FACTS_KEY, JSON.stringify(existing));
+  await env.MATEO_FACTS_VAR.put(FACTS_KEY, JSON.stringify(existing));
   return record;
 };
 
@@ -44,7 +44,7 @@ const deleteFact = async (env: Env, id: string) => {
   const existing = await readAllFacts(env);
   const filtered = existing.filter((fact) => fact.id !== id);
   for (const fact of filtered) {
-    await env.MATEO_FACTS.put(fact.id, JSON.stringify(fact));
+    await env.MATEO_FACTS_VAR.put(fact.id, JSON.stringify(fact));
   }
   return filtered;
 };
