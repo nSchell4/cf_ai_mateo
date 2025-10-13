@@ -8,12 +8,6 @@
   "main": "src/server.ts",
   "compatibility_date": "2025-08-03",
   "compatibility_flags": ["nodejs_compat"],
-  "kv_namespaces": [
-    {
-      "binding": "MATEO_FACTS",
-      "id": "${KV_NAMESPACE_ID}"
-    }
-  ],
   "ai": {
     "binding": "AI",
     "remote": true
