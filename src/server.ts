@@ -71,7 +71,7 @@ export class Chat extends AIChatAgent<Env> {
             \n- Getting her a gift when asked.
             \n- Reminding the user of his girlfriend's important dates, likes, and preferences.
             \n\nAlways use the available tools to perform actions when appropriate. Keep responses kind, brief, and supportive.`,
-            
+
           messages: convertToModelMessages(processedMessages),
           model,
           tools: allTools,

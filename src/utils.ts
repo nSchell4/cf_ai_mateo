@@ -60,9 +60,8 @@ export async function processToolCalls<Tools extends ToolSet>({
 
           let result: unknown;
 
-
           // CURSOR CODE from lines 65-88. helped debug detection of desired action
-          // 
+          //
           // In our UI, human approval is sent via the part.output field.
           // For robustness, support either output or input carrying the approval signal.
           // Use loose typing here because ToolUIPart shapes can vary by provider/version
@@ -97,7 +96,9 @@ export async function processToolCalls<Tools extends ToolSet>({
             result = "Error: User denied access to tool execution";
           } else {
             // If no approval input yet, leave the part as-is for user interaction
-            console.log("No approval input yet, leaving part as-is for user interaction (gpt responseds)");
+            console.log(
+              "No approval input yet, leaving part as-is for user interaction (gpt responseds)"
+            );
             return part;
           }
 

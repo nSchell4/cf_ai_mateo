@@ -157,7 +157,9 @@ export default function Chat() {
           </div>
 
           <div className="flex-1">
-            <h2 className="font-semibold text-base">Mateo: Your Trustee Wingman</h2>
+            <h2 className="font-semibold text-base">
+              Mateo: Your Trustee Wingman
+            </h2>
           </div>
 
           <div className="flex items-center gap-2 mr-2">
@@ -199,9 +201,11 @@ export default function Chat() {
                   <div className="bg-[#F48120]/10 text-[#F48120] rounded-full p-3 inline-flex">
                     <Robot size={24} />
                   </div>
-                  <h3 className="font-semibold text-lg">Hi, I'm Mateo: Your Trustee Wingman</h3>
+                  <h3 className="font-semibold text-lg">
+                    Hi, I'm Mateo: Your Trustee Wingman
+                  </h3>
                   <p className="text-muted-foreground text-sm">
-                    I'd love to help you with any of the following: 
+                    I'd love to help you with any of the following:
                   </p>
                   <ul className="text-sm text-left space-y-2">
                     <li className="flex items-center gap-2">
@@ -210,7 +214,10 @@ export default function Chat() {
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-[#F48120]">•</span>
-                      <span>Make note of important dates, her likes, or other fun facts</span>
+                      <span>
+                        Make note of important dates, her likes, or other fun
+                        facts
+                      </span>
                     </li>
                     <li className="flex items-center gap-2">
                       <span className="text-[#F48120]">•</span>

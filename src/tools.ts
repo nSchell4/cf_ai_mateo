@@ -10,17 +10,17 @@ type Env = {
   MATEO_FACTS: KVNamespace;
   Chat: DurableObjectNamespace<any>;
   AI: Ai;
-}
+};
 
 // MATEO_FACTS STORAGE HELPER
 type FactRecord = {
-  id: string; 
+  id: string;
   type: "anniversary" | "birthday" | "other";
   date: string;
   fact: string;
   description?: string;
   createdAt: string;
-}
+};
 
 const FACTS_KEY = "facts:v1";
 
@@ -33,23 +33,23 @@ const readAllFacts = async (env: Env) => {
     console.log("error parsing facts", raw);
     return [];
   }
-}
+};
 
 const appendFact = async (env: Env, record: FactRecord) => {
-  const existing = await readAllFacts(env); 
+  const existing = await readAllFacts(env);
   existing.push(record);
   await env.MATEO_FACTS.put(FACTS_KEY, JSON.stringify(existing));
   return record;
-}
+};
 
 const deleteFact = async (env: Env, id: string) => {
-  const existing = await readAllFacts(env); 
-  const filtered = existing.filter((fact) => fact.id !== id); 
+  const existing = await readAllFacts(env);
+  const filtered = existing.filter((fact) => fact.id !== id);
   for (const fact of filtered) {
     await env.MATEO_FACTS.put(fact.id, JSON.stringify(fact));
   }
   return filtered;
-}
+};
 
 // 1) Send good morning/good night texts
 export function createTools(env: Env) {
@@ -78,7 +78,8 @@ export function createTools(env: Env) {
 
   // 2) Remember important dates
   const rememberFacts = tool({
-    description: "Store important relationship dates, girlfriend's likes, and other fun facts with description.",
+    description:
+      "Store important relationship dates, girlfriend's likes, and other fun facts with description.",
     inputSchema: z.object({
       type: z.enum(["anniversary", "birthday", "other"]),
       date: z.string().describe("ISO date (e.g., 2025-12-24)"),
@@ -96,7 +97,9 @@ export function createTools(env: Env) {
         createdAt: new Date().toISOString()
       };
       await appendFact(env, record);
-      console.log("remembering something important... (sending fact to KV storage)");
+      console.log(
+        "remembering something important... (sending fact to KV storage)"
+      );
       return `Saved ${type} on ${date}${like ? `, ${like}` : ""}${fact ? `, ${fact}` : ""}${description ? `: ${description}` : ""}.`;
     }
   });
@@ -121,7 +124,9 @@ export function createTools(env: Env) {
   const orderFavoriteCoffee = tool({
     description: "Place an order for partner's favorite coffee.",
     inputSchema: z.object({
-      coffee: z.string().describe("Drink name, e.g., iced vanilla latte with lavendar flavor"),
+      coffee: z
+        .string()
+        .describe("Drink name, e.g., iced vanilla latte with lavendar flavor"),
       size: z.string().describe("Size, e.g., tall/grande"),
       location: z.string().optional().describe("Pickup location")
     }),
@@ -160,16 +165,17 @@ export function createTools(env: Env) {
       budget: z.number().describe("The budget for the gift."),
       deliveryDate: z.string().describe("The date to deliver the gift.")
     }),
-    execute: async ({gift, budget, deliveryDate}) => {
+    execute: async ({ gift, budget, deliveryDate }) => {
       // Placeholder: integrate with Amazon API
       console.log("ordering a gift...");
-      return `Ordered ${gift} for ${budget} on ${deliveryDate}.`
+      return `Ordered ${gift} for ${budget} on ${deliveryDate}.`;
     }
-  })
+  });
 
   // 7) Remind the user of his girlfriend's important dates, likes, and preferences
   const remindFacts = tool({
-    description: "Remind the user of his girlfriend's important dates, likes, and other facts.",
+    description:
+      "Remind the user of his girlfriend's important dates, likes, and other facts.",
     inputSchema: z.object({
       // dates: z.array(z.string()).describe("The dates to remind the user of."),
       // likes: z.array(z.string()).describe("The likes to remind the user of."),
@@ -181,25 +187,31 @@ export function createTools(env: Env) {
       if (allFacts.length === 0) {
         return "No facts saved yet.";
       }
-      const dates = allFacts.filter((fact) => fact.type === "anniversary" || fact.type === "birthday").map((fact) => fact.date);
-      const facts = allFacts.filter((fact) => fact.fact).map((fact) => fact.fact);
+      const dates = allFacts
+        .filter(
+          (fact) => fact.type === "anniversary" || fact.type === "birthday"
+        )
+        .map((fact) => fact.date);
+      const facts = allFacts
+        .filter((fact) => fact.fact)
+        .map((fact) => fact.fact);
       console.log("fetching facts... (reading from KV storage)");
-      return `Reminded the user of ${dates.join(", ")}, and ${facts.join(", ")}.`
+      return `Reminded the user of ${dates.join(", ")}, and ${facts.join(", ")}.`;
     }
-  })
+  });
 
-  // 8) Delete a fact 
+  // 8) Delete a fact
   const deleteFactTool = tool({
     description: "Delete a fact from the user's memory.",
     inputSchema: z.object({
       id: z.string().describe("The id of the fact to delete.")
     }),
-    execute: async ({id}) => {
+    execute: async ({ id }) => {
       await deleteFact(env, id);
       console.log("deleting fact... (deleting from KV storage)");
-      return `Deleted fact with id ${id}.`
+      return `Deleted fact with id ${id}.`;
     }
-  })
+  });
 
   return {
     sendPartnerGreeting,
@@ -207,18 +219,17 @@ export function createTools(env: Env) {
     makeDinnerReservation,
     orderFavoriteCoffee,
     playEmotionMusic,
-    getGift, 
+    getGift,
     remindFacts,
     deleteFactTool
   } satisfies ToolSet;
 }
 
-
 /**
  * Export all available tools
  * These will be provided to the AI model to describe available capabilities
  */
-// old export: 
+// old export:
 // export const tools = {
 //   sendPartnerGreeting,
 //   rememberFacts,
