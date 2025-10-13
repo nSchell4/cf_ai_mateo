@@ -4,7 +4,9 @@ import { useAgent } from "agents/react";
 import { isToolUIPart } from "ai";
 import { useAgentChat } from "agents/ai-react";
 import type { UIMessage } from "@ai-sdk/react";
-import type { tools } from "./tools";
+import type { createTools } from "./tools";
+
+type Tools = ReturnType<typeof createTools>; // since i changed tools.ts to export a function, we need to get the return type of that function
 
 // Component imports
 import { Button } from "@/components/button/Button";
@@ -28,7 +30,7 @@ import {
 
 // List of tools that require human confirmation
 // NOTE: this should match the tools that don't have execute functions in tools.ts
-const toolsRequiringConfirmation: (keyof typeof tools)[] = [];
+const toolsRequiringConfirmation: (keyof Tools)[] = [];
 
 export default function Chat() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
@@ -124,7 +126,7 @@ export default function Chat() {
         part.state === "input-available" &&
         // Manual check inside the component
         toolsRequiringConfirmation.includes(
-          part.type.replace("tool-", "") as keyof typeof tools
+          part.type.replace("tool-", "") as keyof Tools
         )
     )
   );
@@ -324,7 +326,7 @@ export default function Chat() {
                             const toolName = part.type.replace("tool-", "");
                             const needsConfirmation =
                               toolsRequiringConfirmation.includes(
-                                toolName as keyof typeof tools
+                                toolName as keyof Tools
                               );
 
                             // Skip rendering the card in debug mode

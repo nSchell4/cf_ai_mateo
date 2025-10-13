@@ -2,14 +2,12 @@
  * Boyfriend Assistant toolset (all auto-executing; no confirmations)
  */
 import { tool, type ToolSet } from "ai";
-import { get } from "node:http";
 import { z } from "zod/v3";
-import { env } from "cloudflare:workers";
 
 type Env = {
-  MATEO_FACTS: KVNamespace;
-  Chat: DurableObjectNamespace<any>;
+  Chat: DurableObjectNamespace<import("./server").Chat>;
   AI: Ai;
+  MATEO_FACTS: KVNamespace;
 };
 
 // MATEO_FACTS STORAGE HELPER
@@ -176,13 +174,8 @@ export function createTools(env: Env) {
   const remindFacts = tool({
     description:
       "Remind the user of his girlfriend's important dates, likes, and other facts.",
-    inputSchema: z.object({
-      // dates: z.array(z.string()).describe("The dates to remind the user of."),
-      // likes: z.array(z.string()).describe("The likes to remind the user of."),
-      // otherFacts: z.array(z.string()).describe("The other facts to remind the user of.")
-    }),
-    execute: async ({}) => {
-      // Placeholder: fetch from persistent storage
+    inputSchema: z.object({}),
+    execute: async () => {
       const allFacts = await readAllFacts(env);
       if (allFacts.length === 0) {
         return "No facts saved yet.";
